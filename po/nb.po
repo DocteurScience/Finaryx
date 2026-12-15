@@ -284,6 +284,9 @@ msgstr "Kontoene dine og importhistorikken"
 msgid "Thème sombre"
 msgstr "Mørk stil"
 
+msgid "Correction de la fourchette de prévision, qui était trop étroite."
+msgstr "Retting av prognosens intervall, som var for smalt."
+
 msgid "Prévision plus réaliste."
 msgstr "Mer realistisk prognose."
 

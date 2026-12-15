@@ -83,6 +83,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.2-beta" type="development" date="2026-12-15">
+      <description>
+        <p>Correction de la fourchette de prévision, qui était trop étroite.</p>
+      </description>
+    </release>
     <release version="0.2.1-beta" type="development" date="2026-11-22">
       <description>
         <p>Prévision plus réaliste.</p>

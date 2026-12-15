@@ -284,6 +284,9 @@ msgstr "Tilisi ja tuontihistoria"
 msgid "Thème sombre"
 msgstr "Tumma tyyli"
 
+msgid "Correction de la fourchette de prévision, qui était trop étroite."
+msgstr "Korjaus ennusteen vaihteluväliin, joka oli liian kapea."
+
 msgid "Prévision plus réaliste."
 msgstr "Realistisempi ennuste."
 

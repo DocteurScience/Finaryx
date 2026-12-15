@@ -1,11 +1,9 @@
-Finaryx 0.2.1 bêta : une prévision plus réaliste. Vos données restent sur votre ordinateur : aucune requête réseau, aucune télémétrie.
+Finaryx 0.2.2 bêta : correction de la fourchette de prévision. Vos données restent sur votre ordinateur : aucune requête réseau, aucune télémétrie.
 
 Finaryx est en version bêta : tout fonctionne, mais l’application évolue encore et des défauts peuvent subsister. Faites des sauvegardes régulières (menu principal › Exporter les données).
 
-- Dépenses prévues : la moyenne réelle de vos mois. Le calcul précédent écartait le mois le plus élevé de chaque catégorie (vacances, assurance, impôts…), ce qui sous-estimait les dépenses et rendait la prévision trop optimiste.
-- Revenus prévus : leur moyenne réelle. Un salaire non reconnu comme régulier n’est plus compté à moitié, et un salaire dont le libellé contient le mois (« VIR SALAIRE NOVEMBRE ») est reconnu.
-- Seules les opérations vraiment exceptionnelles sont écartées (un achat important isolé, une prime) ; elles sont listées sous le graphique pour que vous puissiez vérifier.
-- Fourchette : mesurée sur votre historique (un mois chargé est souvent suivi d’un mois plus calme), donc moins large à plusieurs mois. Avec peu d’historique, elle reste prudente.
+- La fourchette de la page Prévisions était trop étroite dans la 0.2.1 bêta (environ 1,7 fois à 4 mois avec 6 mois d’historique) : elle était mesurée sur les mois mêmes qui servent au calcul, ce qui en réduisait la largeur à tort. Elle est corrigée ; elle ne se resserre plus que si vos mois se compensent réellement (un mois chargé suivi d’un mois plus calme).
+- Le solde prévu, les dépenses et les revenus prévus ne changent pas.
 
 Installation : téléchargez l’un des deux fichiers ci-dessous (ajoutés automatiquement quelques minutes après la publication).
 

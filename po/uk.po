@@ -285,6 +285,9 @@ msgstr "Ваші рахунки й історія імпорту"
 msgid "Thème sombre"
 msgstr "Темний стиль"
 
+msgid "Correction de la fourchette de prévision, qui était trop étroite."
+msgstr "Виправлення діапазону прогнозу, який був надто вузьким."
+
 msgid "Prévision plus réaliste."
 msgstr "Реалістичніший прогноз."
 

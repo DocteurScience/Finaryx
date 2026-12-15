@@ -283,6 +283,9 @@ msgstr "账户和导入记录"
 msgid "Thème sombre"
 msgstr "深色样式"
 
+msgid "Correction de la fourchette de prévision, qui était trop étroite."
+msgstr "修正了过窄的预测区间。"
+
 msgid "Prévision plus réaliste."
 msgstr "更贴近实际的预测。"
 

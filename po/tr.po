@@ -284,6 +284,9 @@ msgstr "Hesaplarınız ve içe aktarma geçmişi"
 msgid "Thème sombre"
 msgstr "Koyu stil"
 
+msgid "Correction de la fourchette de prévision, qui était trop étroite."
+msgstr "Çok dar olan tahmin aralığı düzeltildi."
+
 msgid "Prévision plus réaliste."
 msgstr "Daha gerçekçi tahmin."
 

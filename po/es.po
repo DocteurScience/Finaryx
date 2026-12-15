@@ -284,6 +284,9 @@ msgstr "Sus cuentas y el historial de importaciones"
 msgid "Thème sombre"
 msgstr "Estilo oscuro"
 
+msgid "Correction de la fourchette de prévision, qui était trop étroite."
+msgstr "Corrección del margen de la previsión, que era demasiado estrecho."
+
 msgid "Prévision plus réaliste."
 msgstr "Previsión más realista."
 

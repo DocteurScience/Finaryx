@@ -284,6 +284,9 @@ msgstr "Uw rekeningen en de importgeschiedenis"
 msgid "Thème sombre"
 msgstr "Donkere stijl"
 
+msgid "Correction de la fourchette de prévision, qui était trop étroite."
+msgstr "Correctie van de bandbreedte van de prognose, die te smal was."
+
 msgid "Prévision plus réaliste."
 msgstr "Realistischere prognose."
 

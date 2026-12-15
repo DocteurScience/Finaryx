@@ -283,6 +283,9 @@ msgstr "口座とインポート履歴"
 msgid "Thème sombre"
 msgstr "ダークスタイル"
 
+msgid "Correction de la fourchette de prévision, qui était trop étroite."
+msgstr "狭すぎた予測の幅を修正。"
+
 msgid "Prévision plus réaliste."
 msgstr "より現実的な予測。"
 
