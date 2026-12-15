@@ -33,9 +33,11 @@
 //! 6. Range: the same model is replayed on the learning period
 //!    (exceptional operations left out: they are not forecast) and its
 //!    monthly errors are summed over every run of `h` consecutive months;
-//!    σ(h) is the root mean square of these sums, measured while the
-//!    history holds at least 3 such runs, then extended as σ · √(h / k)
-//!    from the last measured length `k`. A heavy month is often followed by
+//!    σ(h) is the root mean square of these sums, divided by √(1 − h/N)
+//!    (the errors of a model learnt on the same N months add up to about
+//!    zero, which shrinks long runs), measured while the history holds at
+//!    least 3 such runs, then extended as σ · √(h / k) from the last
+//!    measured length `k`. A heavy month is often followed by
 //!    a lighter one: measured sums widen more slowly than 1.28 · σ(1) · √h,
 //!    which assumed independent months. Half-width = 1.28 · σ(h) (about an
 //!    80 % interval).
@@ -307,10 +309,19 @@ fn mean(values: &[i64]) -> i64 {
 /// Root mean square of the sums of `h` consecutive monthly errors, while
 /// the history holds at least 3 runs of that length; beyond, the last
 /// measured value grows as √(h / k). Never narrower than for `h - 1`.
+///
+/// The errors are measured on the months the means were learnt from, so
+/// they add up to about zero over the period: for independent months of
+/// variance s², a run of `k` out of `n` gives E[sum²] = k · s² · (1 − k/n)
+/// instead of k · s². Each measure is divided by (1 − k/n) to undo that
+/// bias; what remains narrower than √k comes from months that really make
+/// up for each other.
 fn range_sigma(errors: &[f64], h: usize) -> f64 {
+    let n = errors.len() as f64;
     let measured = |k: usize| -> f64 {
         let sums: Vec<f64> = errors.windows(k).map(|w| w.iter().sum()).collect();
-        (sums.iter().map(|s| s * s).sum::<f64>() / sums.len() as f64).sqrt()
+        let mean_square = sums.iter().map(|s| s * s).sum::<f64>() / sums.len() as f64;
+        (mean_square / (1.0 - k as f64 / n)).sqrt()
     };
     let longest = errors.len().saturating_sub(2).max(1);
     let mut sigma = 0.0f64;
@@ -858,6 +869,26 @@ mod tests {
             f.left_out,
             vec![(d("2026-03-14"), "TELEVISEUR".into(), -150_000)]
         );
+    }
+
+    #[test]
+    fn range_undoes_the_in_sample_bias() {
+        // Errors of a model learnt on the same months: they add up to zero.
+        let e = [3.0, -1.0, -2.0, 1.0, -3.0, 2.0];
+        let rms1 = (28.0f64 / 6.0).sqrt();
+        assert!((range_sigma(&e, 1) - rms1 / (5.0f64 / 6.0).sqrt()).abs() < 1e-9);
+        // A run of 4 out of 6: its mean square is divided by 1 − 4/6.
+        let runs: [f64; 3] = [1.0, -5.0, -2.0];
+        let ms4 = runs.iter().map(|s| s * s).sum::<f64>() / 3.0;
+        assert!(range_sigma(&e, 4) >= (ms4 * 3.0).sqrt() - 1e-9);
+    }
+
+    #[test]
+    fn months_that_make_up_for_each_other_narrow_the_range() {
+        // A heavy month, then a light one, again and again.
+        let e = [1.0, -1.0, 1.0, -1.0, 1.0, -1.0];
+        let independent = range_sigma(&e, 1) * 6f64.sqrt();
+        assert!(range_sigma(&e, 6) < independent / 1.5);
     }
 
     #[test]
